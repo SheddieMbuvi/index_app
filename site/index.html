@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDEDE6;
+    --card: #F7F6F2;
+    --ink: #1C2430;
+    --slate: #5B6472;
+    --brass: #B07F2A;
+    --brass-soft: #E7D9B8;
+    --line: #D8D5C9;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 64px 20px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* --- Badge / greeting header --- */
+  .badge {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--brass);
+  }
+
+  .badge-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 10px;
+  }
+
+  .badge-greeting {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.15;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .badge-domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--slate);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4F8A5B;
+    flex-shrink: 0;
+  }
+
+  /* --- Accordion --- */
+  .accordion {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--card);
+  }
+
+  .acc-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .acc-item:last-child {
+    border-bottom: none;
+  }
+
+  .acc-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: background 0.15s ease;
+  }
+
+  .acc-trigger:hover {
+    background: rgba(176, 127, 42, 0.06);
+  }
+
+  .acc-trigger:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: -2px;
+  }
+
+  .acc-label {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .acc-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--slate);
+  }
+
+  .chevron {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    stroke: var(--slate);
+    transition: transform 0.2s ease;
+  }
+
+  .acc-item.open .chevron {
+    transform: rotate(180deg);
+    stroke: var(--brass);
+  }
+
+  .acc-item.open .acc-trigger {
+    color: var(--brass);
+  }
+
+  .acc-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+
+  .acc-panel-inner {
+    padding: 4px 24px 18px 24px;
+  }
+
+  .acc-panel a {
+    display: block;
+    padding: 8px 0 8px 16px;
+    color: var(--slate);
+    text-decoration: none;
+    font-size: 14px;
+    border-left: 2px solid var(--line);
+    transition: border-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+  }
+
+  .acc-panel a:hover {
+    color: var(--ink);
+    border-left-color: var(--brass);
+    padding-left: 20px;
+  }
+
+  .acc-panel a:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .acc-panel, .chevron, .acc-trigger, .acc-panel a {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="badge">
+    <p class="badge-eyebrow">isonke</p>
+    <h1 class="badge-greeting" id="greeting">Hi there</h1>
+    <p class="badge-domain">
+      <span class="status-dot"></span>
+      <span id="domain-line">connecting…</span>
+    </p>
+  </header>
+
+  <nav class="accordion" id="accordion"></nav>
+
+</div>
+
+<script>
+  // --- Mock "logged in domain" session ---
+  // Stands in for wherever the real session comes from later
+  // (SSO, OAuth provider, backend session, etc). Swap this
+  // function's internals when real auth arrives — nothing
+  // else in the page needs to change
+  document.getElementById('greeting').textContent = "Welcome";
+  document.getElementById('domain-line').textContent = "Take a look around";
+  // --- Accordion data (hardcoded for now) ---
+  const sections = [
+    {
+      title: "Temu",
+      links: [
+        { label: "Outsourcing", href: "https://outsourcing.logisticsmngmt.com/" },
+        { label: "Whalek donwload", href: "https://whalek.temu.work/download" },
+        { label: "Temu chat", href: "https://angel-us.intragw.com" },
+        { label: "Email login", href: "https://accounts.zoho.com/signin" }
+      ]
+    },
+    {
+      title: "SunKing",
+      links: [
+        { label: "Ameyo Welcome", href: "https://kenya.isonxperiences.com:8443/index.html" },
+        { label: "Ameyo Inboubd", href: "https://ke-ameyoapp.greenlightplanet.com:8443/app/" },
+        { label: "Email login", href: "https://webmail.mysecuremail.email:1000/" }
+      ]
+    },
+    {
+      title: "Resources",
+      links: [
+        { label: "Shared drive", href: "#" },
+        { label: "Onboarding docs", href: "#" },
+        { label: "Style guide", href: "#" },
+        { label: "IT support", href: "#" }
+      ]
+    },
+    {
+      title: "Settings",
+      links: [
+        { label: "Profile", href: "#" },
+        { label: "Notifications", href: "#" }
+      ]
+    }
+  ];
+
+  const accordion = document.getElementById('accordion');
+
+  sections.forEach((section, i) => {
+    const item = document.createElement('div');
+    item.className = 'acc-item';
+
+    const trigger = document.createElement('button');
+    trigger.className = 'acc-trigger';
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.innerHTML = `
+      <span class="acc-label">${section.title} <span class="acc-count">${section.links.length}</span></span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    `;
+
+    const panel = document.createElement('div');
+    panel.className = 'acc-panel';
+    const panelInner = document.createElement('div');
+    panelInner.className = 'acc-panel-inner';
+    section.links.forEach(link => {
+      const a = document.createElement('a');
+      a.href = link.href;
+      a.textContent = link.label;
+      panelInner.appendChild(a);
+    });
+    panel.appendChild(panelInner);
+
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+
+      // close every section (single-open behavior)
+      document.querySelectorAll('.acc-item').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+        el.querySelector('.acc-panel').style.maxHeight = null;
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+
+    item.appendChild(trigger);
+    item.appendChild(panel);
+    accordion.appendChild(item);
+  });
+</script>
+
+</body>
+</html>
